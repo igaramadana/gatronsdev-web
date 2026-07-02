@@ -1,26 +1,415 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-60: var(--primary-60);
+  --color-primary-70: var(--primary-70);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-tertiary: var(--tertiary);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-border-muted: var(--border-muted);
+
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-neutral: var(--neutral);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-on-surface: var(--on-surface);
+
+  --color-overlay: var(--overlay);
+
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-elevated-2: var(--bg-elevated-2);
+  --color-fg-muted: var(--fg-muted);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-quantico);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
+  --animate-line-shadow: line-shadow 15s linear infinite;
+  @keyframes line-shadow {
+  0% {
+    background-position: 0 0;
+    }
+  100% {
+    background-position: 100% -100%;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  color-scheme: dark;
+
+  /*
+    Prodigy RP Dark Neon Theme
+    Primary      : #8BE52B
+    Primary-60   : #6FC122
+    Primary-70   : #5BA31C
+    Tertiary     : #D7FF5A
+    Neutral      : #11151B
+    Surface      : #272B33
+    Surface-2    : #1A1F27
+    Border       : #374151
+    Muted        : #A9B0BA
+    Error        : #FF5A5F
+  */
+
+  --background: #11151b;
+  --foreground: #ffffff;
+
+  --card: #11151b;
+  --card-foreground: #ffffff;
+
+  --popover: #1a1f27;
+  --popover-foreground: #ffffff;
+
+  --primary: #8be52b;
+  --primary-foreground: #11151b;
+  --primary-60: #6fc122;
+  --primary-70: #5ba31c;
+
+  --secondary: #ffffff;
+  --secondary-foreground: #11151b;
+
+  --tertiary: #d7ff5a;
+
+  --neutral: #11151b;
+  --surface: #272b33;
+  --surface-2: #1a1f27;
+  --on-surface: #ffffff;
+
+  --muted: #1a1f27;
+  --muted-foreground: #a9b0ba;
+
+  --accent: #8be52b;
+  --accent-foreground: #11151b;
+
+  --destructive: #ff5a5f;
+  --destructive-foreground: #ffffff;
+
+  --border: #374151;
+  --border-soft: #ffffff14;
+  --border-muted: #374151;
+
+  --input: #272b33;
+  --ring: #8be52b;
+
+  --overlay: #0b0e13cc;
+
+  --bg-elevated: #272b33;
+  --bg-elevated-2: #1a1f27;
+  --fg-muted: #a9b0ba;
+
+  --chart-1: #8be52b;
+  --chart-2: #6fc122;
+  --chart-3: #d7ff5a;
+  --chart-4: #a9b0ba;
+  --chart-5: #374151;
+
+  --radius: 8px;
+
+  --sidebar: #11151b;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #8be52b;
+  --sidebar-primary-foreground: #11151b;
+  --sidebar-accent: #1a1f27;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #374151;
+  --sidebar-ring: #8be52b;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #11151b;
+  --foreground: #ffffff;
+
+  --card: #11151b;
+  --card-foreground: #ffffff;
+
+  --popover: #1a1f27;
+  --popover-foreground: #ffffff;
+
+  --primary: #8be52b;
+  --primary-foreground: #11151b;
+  --primary-60: #6fc122;
+  --primary-70: #5ba31c;
+
+  --secondary: #ffffff;
+  --secondary-foreground: #11151b;
+
+  --tertiary: #d7ff5a;
+
+  --neutral: #11151b;
+  --surface: #272b33;
+  --surface-2: #1a1f27;
+  --on-surface: #ffffff;
+
+  --muted: #1a1f27;
+  --muted-foreground: #a9b0ba;
+
+  --accent: #8be52b;
+  --accent-foreground: #11151b;
+
+  --destructive: #ff5a5f;
+  --destructive-foreground: #ffffff;
+
+  --border: #374151;
+  --border-soft: #ffffff14;
+  --border-muted: #374151;
+
+  --input: #272b33;
+  --ring: #8be52b;
+
+  --overlay: #0b0e13cc;
+
+  --bg-elevated: #272b33;
+  --bg-elevated-2: #1a1f27;
+  --fg-muted: #a9b0ba;
+
+  --chart-1: #8be52b;
+  --chart-2: #6fc122;
+  --chart-3: #d7ff5a;
+  --chart-4: #a9b0ba;
+  --chart-5: #374151;
+
+  --sidebar: #11151b;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #8be52b;
+  --sidebar-primary-foreground: #11151b;
+  --sidebar-accent: #1a1f27;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #374151;
+  --sidebar-ring: #8be52b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), system-ui, sans-serif;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--primary), transparent 65%);
+    color: var(--foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface);
+    border: 2px solid var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-70);
+  }
+}
+
+@layer components {
+  .prodigy-card {
+    @apply border border-border bg-card text-card-foreground;
+    clip-path: polygon(
+      10px 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      10px 100%,
+      0 calc(100% - 10px),
+      0 10px
+    );
+  }
+
+  .prodigy-input {
+    @apply h-11 border border-border bg-input px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground;
+    clip-path: polygon(
+      9px 0,
+      calc(100% - 9px) 0,
+      100% 9px,
+      100% calc(100% - 9px),
+      calc(100% - 9px) 100%,
+      9px 100%,
+      0 calc(100% - 9px),
+      0 9px
+    );
+  }
+
+  .prodigy-input:focus {
+    @apply border-primary;
+    box-shadow: 0 0 0 3px rgba(139, 229, 43, 0.16);
+  }
+
+  .prodigy-chip {
+    @apply inline-flex items-center justify-center rounded-full bg-surface px-3 py-2 text-xs font-semibold uppercase leading-none tracking-[0.06em] text-foreground;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading), system-ui, sans-serif;
+  }
+
+  .font-body {
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  .clip-octagon {
+    clip-path: polygon(
+      var(--dent, 9px) 0,
+      calc(100% - var(--dent, 9px)) 0,
+      100% var(--dent, 9px),
+      100% calc(100% - var(--dent, 9px)),
+      calc(100% - var(--dent, 9px)) 100%,
+      var(--dent, 9px) 100%,
+      0 calc(100% - var(--dent, 9px)),
+      0 var(--dent, 9px)
+    );
+  }
+
+  .clip-octagon-sm {
+    clip-path: polygon(
+      6px 0,
+      calc(100% - 6px) 0,
+      100% 6px,
+      100% calc(100% - 6px),
+      calc(100% - 6px) 100%,
+      6px 100%,
+      0 calc(100% - 6px),
+      0 6px
+    );
+  }
+
+  .clip-octagon-md {
+    clip-path: polygon(
+      9px 0,
+      calc(100% - 9px) 0,
+      100% 9px,
+      100% calc(100% - 9px),
+      calc(100% - 9px) 100%,
+      9px 100%,
+      0 calc(100% - 9px),
+      0 9px
+    );
+  }
+
+  .clip-octagon-lg {
+    clip-path: polygon(
+      14px 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% calc(100% - 14px),
+      calc(100% - 14px) 100%,
+      14px 100%,
+      0 calc(100% - 14px),
+      0 14px
+    );
+  }
+
+  .text-neon-glow {
+    text-shadow: 0 0 18px rgba(139, 229, 43, 0.35);
+  }
+
+  .border-neon-glow {
+    box-shadow: 0 0 18px rgba(139, 229, 43, 0.18);
+  }
+
+  .bg-page-overlay {
+    background: var(--overlay);
+  }
+
+  .bg-radial-neon {
+    background:
+      radial-gradient(circle at top, rgba(139, 229, 43, 0.16), transparent 34%),
+      var(--background);
+  }
+
+  .bg-grid-soft {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
 }
