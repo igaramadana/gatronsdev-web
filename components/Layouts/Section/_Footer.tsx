@@ -22,7 +22,7 @@ export function FooterSection() {
             href="https://github.com/igaramadana"
             target="_blank"
             rel="noreferrer"
-            aria-label="YouTube"
+            aria-label="GitHub"
             className="text-muted-foreground transition-colors hover:text-accent"
           >
             <FaGithub className="size-5" />

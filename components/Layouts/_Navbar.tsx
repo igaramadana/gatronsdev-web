@@ -94,7 +94,7 @@ export function Navbar() {
           {/* Desktop Action */}
           <div className="hidden items-center gap-2 lg:flex">
             <Button asChild variant="primary" size="sm" className="gap-2">
-              <Link href="/login">
+              <Link href="/admin/login">
                 <UserRound className="size-4" />
                 Login
               </Link>
@@ -163,7 +163,7 @@ export function Navbar() {
                     className="w-full gap-2"
                     onClick={() => setIsOpen(false)}
                   >
-                    <Link href="/login">Login</Link>
+                    <Link href="/admin/login">Login</Link>
                   </Button>
                 </SheetFooter>
               </SheetContent>

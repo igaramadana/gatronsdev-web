@@ -76,14 +76,6 @@ function Card({
             )}
           />
 
-          <div
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300",
-              "bg-[radial-gradient(circle_at_top,rgba(139,229,43,0.14),transparent_42%)]",
-              "group-hover/card:opacity-100"
-            )}
-          />
         </>
       ) : null}
 
