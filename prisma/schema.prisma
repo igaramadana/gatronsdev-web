@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CatalogStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model CatalogItem {
+  id               String        @id @default(cuid())
+  name             String
+  slug             String        @unique
+  shortDescription String?
+  description      String?
+  category         String        @default("General")
+  imageUrl         String?
+  price            Int           @default(0)
+  originalPrice    Int?
+  features         String[]      @default([])
+  demoUrl          String?
+  documentationUrl String?
+  isFeatured       Boolean       @default(false)
+  status           CatalogStatus @default(DRAFT)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([status])
+  @@index([category])
+  @@index([isFeatured])
+}
